@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Was Boring - Сборка Minecraft 1.21.11</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c1d 0%, #1a0a2e 50%, #0d1b3e 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #6a11cb;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #8a2be2, #2575fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #a0a0ff;
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .left-column {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .right-column {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .download-section {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid #3a1c71;
+        }
+
+        .download-icon {
+            font-size: 4rem;
+            color: #8a2be2;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin: 25px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(106, 17, 203, 0.6);
+            background: linear-gradient(to right, #2575fc 0%, #6a11cb 100%);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .file-info {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #a0a0ff;
+        }
+
+        .info-value {
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #8a2be2;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #3a1c71;
+        }
+
+        .features-list {
+            list-style-type: none;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: #2575fc;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .installation-steps {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .step {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #3a1c71;
+            color: #a0a0ff;
+            font-size: 0.9rem;
+        }
+
+        .warning {
+            background: rgba(255, 100, 100, 0.1);
+            border-left: 4px solid #ff6464;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Minecraft Was Boring</h1>
+            <div class="subtitle">Уникальная сборка Minecraft 1.21.11 для Java Edition</div>
+            <p>Превратите обычный Minecraft в захватывающее приключение с новой коллекцией модов и ресурспаков!</p>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <div class="download-section">
+                    <div class="download-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h2>Скачать сборку</h2>
+                    <p>Полная сборка "Minecraft Was Boring" для версии 1.21.11</p>
+                    
+                    <!-- ВСТАВЬТЕ ПРЯМУЮ ССЫЛКУ ДЛЯ СКАЧИВАНИЯ ЗДЕСЬ -->
+                    <a href="ВСТАВЬТЕ_ПРЯМУЮ_ССЫЛКУ_ДЛЯ_СКАЧИВАНИЯ" 
+                       class="download-btn" 
+                       id="downloadButton"
+                       download="Minecraft-Was-Boring.zip">
+                        <i class="fas fa-download"></i> Скачать сборку (167 МБ)
+                    </a>
+                    
+                    <div class="file-info">
+                        <div class="info-item">
+                            <span class="info-label">Версия Minecraft:</span>
+                            <span class="info-value">1.21.11</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Тип сборки:</span>
+                            <span class="info-value">Java Edition (Fabric)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Размер файла:</span>
+                            <span class="info-value">167 МБ</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Последние добавления модов:</span>
+                            <span class="info-value">08.02.2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <h3 class="section-title">Особенности сборки</h3>
+                <ul class="features-list">
+                    <li>Новые структуры для исследования</li>
+                    <li>Улучшенный визуал и анимации</li>
+                    <li>Оптимизация производительности</li>
+                    <li>Качественные ресурспаки</li>
+                </ul>
+
+                <div class="warning">
+                    <p><strong>Важно:</strong> Для запуска сборки требуется установленная Java версии 17 или выше. Убедитесь, что на вашем компьютере достаточно ресурсов для комфортной игры (рекомендуется не менее 8 ГБ ОЗУ).</p>
+                </div>
+
+                <h3 class="section-title">Установка</h3>
+                <div class="installation-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Распакуйте архив</h4>
+                            <p>Скачайте архив и распакуйте его в удобное место.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Загрузите моды в папку mods</h4>
+                            <p>Скопируйте файлы модов из распакованной папки в папку "mods".</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Загрузите ресурспаки</h4>
+                            <p>Скопируйте ресурспаки в папку "resourcepacks".</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Запустите игру</h4>
+                            <p>Запустите Minecraft и выберите версию Fabric 1.21.11.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Minecraft Was Boring - неофициальная сборка для Minecraft Java Edition.</p>
+            <p>Minecraft является товарным знаком Mojang Studios. Данный проект не связан с Mojang Studios.</p>
+            <p>© 2026 Minecraft Was Boring сборка. Все права на моды принадлежат их авторам.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Анимация при нажатии на кнопку скачивания
+        document.getElementById('downloadButton').addEventListener('click', function(e) {
+            // Проверяем, вставлена ли ссылка
+            if (this.href.includes('ВСТАВЬТЕ_ПРЯМУЮ_ССЫЛКУ')) {
+                e.preventDefault();
+                alert('Вставьте прямую ссылку для скачивания в HTML код!');
+                return;
+            }
+            
+            // Добавляем анимацию на кнопке
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Скачивание...';
+            this.style.opacity = '0.8';
+            
+            // Возвращаем исходный вид через 3 секунды
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.opacity = '1';
+            }, 3000);
+        });
+        
+        // Анимация для кнопки при загрузке страницы
+        window.addEventListener('load', function() {
+            const downloadBtn = document.querySelector('.download-btn');
+            downloadBtn.style.animation = 'pulse 2s infinite';
+            
+            // Добавляем CSS анимацию пульсации
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes pulse {
+                    0% { box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4); }
+                    50% { box-shadow: 0 5px 25px rgba(106, 17, 203, 0.8); }
+                    100% { box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
